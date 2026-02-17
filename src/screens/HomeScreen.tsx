@@ -34,6 +34,7 @@ import {
 } from 'lucide-react-native';
 import api from '../lib/api';
 import { useAuth } from '../hooks/use-auth';
+import { useQuery } from '@tanstack/react-query';
 
 // Screens
 import DiscoveryScreen from './DiscoveryScreen';

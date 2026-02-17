@@ -121,7 +121,7 @@ export default function DiscoveryScreen() {
                     {(Array.isArray(profile.interests) 
                         ? profile.interests 
                         : typeof profile.interests === 'string' 
-                            ? profile.interests.split(',').map(i => i.trim()) 
+                            ? profile.interests.split(',').map((i: string) => i.trim()) 
                             : []
                     ).slice(0, 3).map((interest: string) => (
                         <View key={interest} style={styles.interestBadge}>
