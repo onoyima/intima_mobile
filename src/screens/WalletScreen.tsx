@@ -21,8 +21,12 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 const { width } = Dimensions.get('window');
 
+import { MobilePaymentModal } from '../components/MobilePaymentModal';
+import { useState } from 'react';
+
 export default function WalletScreen({ onBack }: { onBack: () => void }) {
   const { user } = useAuth();
+  const [selectedPackage, setSelectedPackage] = useState<{ amount: number } | null>(null);
 
   const creditPackages = [
     { id: "p1", amount: 100, price: "$9.99", bonus: "5%" },
@@ -88,7 +92,10 @@ export default function WalletScreen({ onBack }: { onBack: () => void }) {
                       <Text style={styles.pkgAmount}>{pkg.amount}</Text>
                       <Text style={styles.pkgLabel}>CREDITS</Text>
                       <Text style={styles.pkgPrice}>{pkg.price}</Text>
-                      <TouchableOpacity style={[styles.buyBtn, pkg.popular && styles.buyBtnPopular]}>
+                      <TouchableOpacity 
+                        style={[styles.buyBtn, pkg.popular && styles.buyBtnPopular]}
+                        onPress={() => setSelectedPackage({ amount: pkg.amount })}
+                      >
                           <Text style={styles.buyText}>PURCHASE</Text>
                       </TouchableOpacity>
                   </View>
@@ -121,6 +128,18 @@ export default function WalletScreen({ onBack }: { onBack: () => void }) {
           </View>
         </ScrollView>
       </SafeAreaView>
+
+      {selectedPackage && user?.email && (
+        <MobilePaymentModal
+            isVisible={!!selectedPackage}
+            amount={selectedPackage.amount}
+            userEmail={user.email}
+            onClose={() => setSelectedPackage(null)}
+            onSuccess={() => {
+                // Invalidate queries or refresh user here
+            }}
+        />
+      )}
     </View>
   );
 }
