@@ -205,6 +205,8 @@ function GamesModule({ coupleId }: { coupleId: number }) {
     const games = [
         { id: 'truth', name: 'Intimate Truths', icon: Heart, color: '#f43f5e', desc: 'Discover hidden desires through AI-guided questions.' },
         { id: 'dares', name: 'Playful Dares', icon: Flame, color: '#fbbf24', desc: 'A collection of playful challenges to spark excitement.' },
+        { id: 'bad_bitch', name: 'Bad Bitch', icon: Zap, color: '#ec4899', desc: 'Unleash your dominant side and take full control.' },
+        { id: 'sexy_daddy', name: 'Sexy Daddy', icon: Shield, color: '#3b82f6', desc: 'Embrace your protective and dominant energy.' },
         { id: 'fantasy', name: 'Fantasy Builder', icon: Sparkles, color: '#c084fc', desc: 'Co-create a personalized intimate scenario.' }
     ];
 
@@ -294,7 +296,7 @@ function MediaModule({ coupleId, partner }: { coupleId: number, partner: any }) 
 
     const grantMutation = useMutation({
         mutationFn: async () => {
-            const res = await api.post('/api/ai/consent/log', { action: "explicit_media", partnerId: partner.id });
+            const res = await api.post('/api/security/consent', { coupleId, target: "explicit_media", isGranted: true });
             return res.data;
         },
         onSuccess: () => {
@@ -372,7 +374,7 @@ function LiveModule({ coupleId, partner }: { coupleId: number, partner: any }) {
 
     const grantMutation = useMutation({
         mutationFn: async () => {
-            const res = await api.post('/api/ai/consent/log', { action: "live_video", partnerId: partner.id });
+            const res = await api.post('/api/security/consent', { coupleId, target: "live_video", isGranted: true });
             return res.data;
         },
         onSuccess: () => {
